@@ -7,10 +7,8 @@ android {
     ...
     buildTypes {
         release {
+            ndk.debugSymbolLevel = 'full' //  Possible values are 'full', 'symbol_table', 'none'
             ...
-            ndk {
-                debugSymbolLevel = DebugSymbolLevel.SYMBOL_TABLE // или DebugSymbolLevel.FULL
-            }
         }
     }
 }
