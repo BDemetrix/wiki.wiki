@@ -14,7 +14,7 @@ void main() {
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
   runApp(const MyApp());
 }
-
+```
 
 ## Запрет переворота экрана
 
