@@ -89,3 +89,57 @@ ScreenUtilInit(
 
 * Эти методы запретят переворот экрана для всех устройств.
 * Если вам нужно разрешить переворот экрана для некоторых устройств, вы можете использовать условные операторы или логику в коде.
+
+
+Чтобы запретить все ориентации, кроме портретной, в приложении Flutter для iOS, вам нужно внести изменения в файл `Info.plist` и, возможно, в настройки вашего проекта. Вот шаги, которые вам нужно выполнить:
+
+1. **Откройте файл `Info.plist`:**
+   Перейдите в папку `ios/Runner` вашего Flutter проекта и откройте файл `Info.plist`.
+
+2. **Настройте `UISupportedInterfaceOrientations`:**
+   Вам нужно будет указать только портретную ориентацию. Найдите ключ `UISupportedInterfaceOrientations` и убедитесь, что он выглядит следующим образом:
+
+   ```xml
+   <key>UISupportedInterfaceOrientations</key>
+   <array>
+       <string>UIInterfaceOrientationPortrait</string>
+   </array>
+   ```
+
+   Однако, если ваше приложение нацелено на iPad, вы можете столкнуться с ошибкой, которая требует указания всех ориентаций для поддержки многозадачности. Для того чтобы избежать этой ошибки, вам нужно также указать другие ориентации, но при этом в коде вы можете ограничить их использование.
+
+3. **Обработайте ограничение ориентаций в коде:**
+   Чтобы фактически запретить использование других ориентаций во время выполнения, вы можете переопределить метод в вашем `AppDelegate.swift`. Откройте файл `AppDelegate.swift` в папке `ios/Runner` и добавьте следующий код:
+
+   ```swift
+   import UIKit
+   import Flutter
+
+   @UIApplicationMain
+   class AppDelegate: FlutterAppDelegate {
+       override func application(
+           _ application: UIApplication,
+           didFinishLaunchingWithOptions launchOptions: [NSObject: Any]?
+       ) -> Bool {
+           GeneratedPluginRegistrant.register(with: self)
+
+           // Убедитесь, что приложение поддерживает только портретную ориентацию
+           let orientationLock = UIInterfaceOrientationMask.portrait
+           UIDevice.current.setValue(orientationLock.rawValue, forKey: "orientation")
+
+           return true
+       }
+
+       override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+           return .portrait
+       }
+   }
+   ```
+
+4. **Проверьте настройки проекта:**
+   Убедитесь, что ваш проект настроен для поддержки iPhone и iPad. Если ваше приложение должно подд
+
+ерживать iPad, то в `Info.plist` вам нужно указать все ориентации, но в `AppDelegate.swift` вы можете настроить приложение так, чтобы оно использовало только портретную ориентацию.
+
+5. **Сборка и тестирование:**
+   После внесения этих изменений соберите и протестируйте приложение на устройстве или в симуляторе, чтобы убедиться, что оно работает только в портретной ориентации.
